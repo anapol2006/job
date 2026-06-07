@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - РОСТок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #f3f3f3;
+            padding: 30px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .btn-header-register {
+            display: inline-block;
+            background-color: #76b900;
+            color: #2e4d00;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-register:hover {
+            background-color: #5d9400;
+        }
+
+        .main-content {
+            padding: 40px 100px;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 500;
+            color: #000;
+            margin: 0 0 40px 0;
+            line-height: 1.2;
+        }
+
+        .green-banner {
+            background-color: #B6C793;
+            padding: 70px 0;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .banner-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner-content {
+            max-width: 500px;
+        }
+
+        .banner-content h3 {
+            font-size: 36px;
+            font-weight: 400;
+            color: #ffffff;
+            margin: 0 0 30px 0;
+            line-height: 1.3;
+        }
+
+        .banner-form {
+            display: flex;
+            gap: 20px;
+        }
+
+        .banner-input {
+            background-color: #33691e;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 16px;
+            width: 280px;
+        }
+        .banner-input::placeholder {
+            color: #a5d6a7;
+        }
+
+        .btn-banner-continue {
+            display: inline-block;
+            background-color: #76b900;
+            color: #ffffff;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .btn-banner-continue:hover {
+            background-color: #5d9400;
+        }
+
+        .banner-image {
+            width: 320px;
+            height: 320px;
+            background: url(free-icon-worker-4457485.png) no-repeat center;
+            background-size: contain;
+            flex-shrink: 0;
+        }
+
+        .why-us {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin: 40px 60px;
+        }
+
+        .why-us-item {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .why-us-item h4 {
+            font-size: 18px;
+            margin: 0 0 10px 0;
+            color: #33691e;
+        }
+        .why-us-item p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+        }
+
+        .pre-footer {
+            background-color: #f5f5f5;
+            padding: 50px 0;
+            margin-top: 20px;
+        }
+
+        .pre-footer-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .pre-footer h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #33691e;
+        }
+
+        .pre-footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pre-footer ul li {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin: 3px 0;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <header>
+            <a href="index.html" class="navbar-brand">
+                <img src="logo.png.png" alt="Логотип" class="logo-img">
+                РОСТок
+            </a>
+            <a href="register.html" class="btn-header-register">Регистрация</a>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="hero-section">
+                <h1 class="hero-title">Создавайте резюме и откликайтесь на вакансии!</h1>
+            </div>
+
+            <div class="green-banner">
+                <div class="banner-inner">
+                    <div class="banner-content">
+                        <h3>Напишите телефон, чтобы работодатели могли предложить вам работу</h3>
+                        <div class="banner-form">
+                            <input type="text" class="banner-input" placeholder="Номер телефона">
+                            <a href="register.html" class="btn-banner-continue">Продолжить</a>
+                        </div>
+                    </div>
+                    <div class="banner-image"></div>
+                </div>
+            </div>
+
+            <div class="why-us">
+                <div class="why-us-item">
+                    <h4>Быстрый поиск</h4>
+                    <p>Находите подходящие вакансии за считанные минуты</p>
+                </div>
+                <div class="why-us-item">
+                    <h4>Проверенные работодатели</h4>
+                    <p>Только актуальные предложения от надёжных компаний</p>
+                </div>
+                <div class="why-us-item">
+                    <h4>Доступно везде</h4>
+                    <p>Ищите работу на компьютере, планшете или телефоне</p>
+                </div>
+            </div>
+
+            <div class="pre-footer">
+                <div class="pre-footer-inner">
+                    <div>
+                        <h4>Ищу работу</h4>
+                        <ul>
+                            <li>Архитектура и дизайн</li>
+                            <li>Банковские и финансовые услуги</li>
+                            <li>Бытовые и персональные услуги</li>
+                            <li>Госслужба</li>
+                            <li>Гостиничный бизнес и туризм</li>
+                            <li>Добыча, переработка угля, руд и других полезных ископаемых</li>
+                            <li>Добыча, переработка, транспортировка нефти и газа</li>
+                            <li>Доставка, грузоперевозки и логистика</li>
+                            <li>ЖКХ и городская инфраструктура</li>
+                            <li>Информационные технологии</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>О компании</h4>
+                        <ul>
+                            <li>О нас</li>
+                            <li>Блог</li>
+                            <li>Отзывы</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                2025 © Все права защищены
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия пользовательского соглашения</a>
+            </div>
+
+            <div class="app-badges">
+                <a href="#" class="app-badge">App Store</a>
+                <a href="#" class="app-badge">RuStore</a>
+                <a href="#" class="app-badge">Galaxy Store</a>
+                <a href="#" class="app-badge">AppGallery</a>
+                <a href="#" class="app-badge">GetApps</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

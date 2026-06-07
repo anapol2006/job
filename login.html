@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - РОСТок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #f3f3f3;
+            padding: 30px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .btn-header-main {
+            display: inline-block;
+            background-color: #76b900;
+            color: #2e4d00;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-main:hover {
+            background-color: #5d9400;
+        }
+
+        .main-content {
+            padding: 40px 0;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .login-container {
+            max-width: 500px;
+            width: 100%;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 36px;
+            font-weight: 400;
+            color: #000;
+            margin: 0 0 40px 0;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .login-input {
+            background-color: #d9d9d9;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #000;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .login-input::placeholder {
+            color: #555;
+        }
+        .login-input:focus {
+            outline: 2px solid #76b900;
+        }
+
+        .btn-login {
+            background-color: #76b900;
+            color: #ffffff;
+            border: none;
+            padding: 16px 60px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+            align-self: center;
+        }
+        .btn-login:hover {
+            background-color: #5d9400;
+        }
+
+        .login-link {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #76b900;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin: 3px 0;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <header>
+            <a href="index.html" class="navbar-brand">
+                <img src="logo.png.png" alt="Логотип" class="logo-img">
+                РОСТок
+            </a>
+            <a href="index.html" class="btn-header-main">Главная</a>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="login-container">
+                <h1 class="login-title">Вход</h1>
+                
+                <form class="login-form" action="admin.html" method="get">
+                    <input type="text" class="login-input" placeholder="Имя" name="name" required>
+                    <input type="tel" class="login-input" placeholder="Номер телефона" name="phone" required>
+                    <input type="password" class="login-input" placeholder="Пароль" name="password" required>
+                    
+                    <button type="submit" class="btn-login">Войти</button>
+                </form>
+                
+                <a href="register.html" class="login-link">Еще нет профиля?</a>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                2025 © Все права защищены
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия пользовательского соглашения</a>
+            </div>
+
+            <div class="app-badges">
+                <a href="#" class="app-badge">App Store</a>
+                <a href="#" class="app-badge">RuStore</a>
+                <a href="#" class="app-badge">Galaxy Store</a>
+                <a href="#" class="app-badge">AppGallery</a>
+                <a href="#" class="app-badge">GetApps</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

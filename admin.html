@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - РОСТок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== ШАПКА — ИЗМЕНЕНЫ ТОЛЬКО ЛОГОТИП И КНОПКА ===== */
+       header {
+    background-color: #f3f3f3;
+    padding: 30px 100px; /* Исправлено с 20px 40px на 30px 100px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+        .navbar-brand {
+            font-size: 30px; /* Увеличено как на входе */
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px; /* Увеличено как на входе */
+            width: auto;
+            margin-right: 15px; /* Увеличено как на входе */
+        }
+
+        .btn-header-main {
+            display: inline-block;
+            background-color: #76b900;
+            color: #2e4d00;
+            font-size: 18px; /* Увеличено как на входе */
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 40px; /* Увеличено как на входе */
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-main:hover {
+            background-color: #5d9400;
+        }
+
+        /* ===== ОСТАЛЬНОЙ КОНТЕНТ БЕЗ ИЗМЕНЕНИЙ ===== */
+        .main-content {
+            padding: 40px 40px;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background-color: #d9d9d9;
+            border-radius: 15px;
+            padding: 30px 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .profile-icon {
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+        }
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+            color: #000;
+        }
+
+        .profile-info .phone {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .status-select-wrapper {
+            background-color: #b0b0b0;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 15px;
+            gap: 10px;
+        }
+
+        .status-label {
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .status-select {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+        .status-select option {
+            color: #000;
+            background: #fff;
+        }
+
+        .stats {
+            margin-top: 20px;
+            display: flex;
+            gap: 40px;
+        }
+        .stats div {
+            text-align: center;
+        }
+        .stats .number {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .stats .label {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .btn-job-search {
+            display: inline-block;
+            background-color: #76b900;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 16px 50px;
+            border-radius: 12px;
+        }
+        .btn-job-search:hover {
+            background-color: #5d9400;
+        }
+
+        .categories {
+            margin-top: 60px;
+        }
+        .categories h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .categories-list {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .category-item {
+            background: #f5f5f5;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .category-item:hover {
+            background: #e0e0e0;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin: 3px 0;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <header>
+            <a href="index.html" class="navbar-brand">
+                <img src="logo.png.png" alt="Логотип" class="logo-img">
+                РОСТок
+            </a>
+            <a href="index.html" class="btn-header-main">Главная</a>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="profile-card">
+                <div class="profile-icon">
+                    <img src="acc.png" alt="Иконка профиля">
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="profileName">Имя пользователя</h2>
+                    <div class="phone" id="profilePhone">Номер телефона</div>
+                    
+                    <div class="status-select-wrapper">
+                        <span class="status-label">Статус</span>
+                        <select class="status-select">
+                            <option>Ищу работу</option>
+                            <option>Не ищу работу</option>
+                        </select>
+                    </div>
+
+                    <div class="stats">
+                        <div>
+                            <div class="number">12</div>
+                            <div class="label">Откликов</div>
+                        </div>
+                        <div>
+                            <div class="number">5</div>
+                            <div class="label">Просмотров</div>
+                        </div>
+                        <div>
+                            <div class="number">3</div>
+                            <div class="label">Приглашений</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="jobs.html" class="btn-job-search">Поиск работы</a>
+
+            <div class="categories">
+                <h3>Популярные категории</h3>
+                <div class="categories-list">
+                    <div class="category-item">IT и разработка</div>
+                    <div class="category-item">Продажи</div>
+                    <div class="category-item">Транспорт</div>
+                    <div class="category-item">Строительство</div>
+                    <div class="category-item">Образование</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                2025 © Все права защищены
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия пользовательского соглашения</a>
+            </div>
+
+            <div class="app-badges">
+                <a href="#" class="app-badge">App Store</a>
+                <a href="#" class="app-badge">RuStore</a>
+                <a href="#" class="app-badge">Galaxy Store</a>
+                <a href="#" class="app-badge">AppGallery</a>
+                <a href="#" class="app-badge">GetApps</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        const phone = urlParams.get('phone');
+
+        if (name) {
+            document.getElementById('profileName').textContent = name;
+        }
+        if (phone) {
+            document.getElementById('profilePhone').textContent = 'Номер телефона: ' + phone;
+        }
+    </script>
+
+</body>
+</html>

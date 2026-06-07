@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск работы - РОСТок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== ШАПКА КАК В КОДЕ РЕГИСТРАЦИИ ===== */
+      header {
+    background-color: #f3f3f3;
+    padding: 30px 100px; /* Исправлено с 20px 40px на 30px 100px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+        .navbar-brand {
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .btn-header-profile {
+            display: inline-block;
+            background-color: #76b900;
+            color: #2e4d00;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-profile:hover {
+            background-color: #5d9400;
+        }
+
+        /* ===== ОСТАЛЬНОЙ КОНТЕНТ БЕЗ ИЗМЕНЕНИЙ ===== */
+        .main-content {
+            padding: 30px 40px;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 500;
+            color: #000;
+            margin: 0 0 10px 0;
+        }
+        .page-title span {
+            color: #999;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .popular-grid ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .popular-grid ul li {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .search-box {
+            background-color: #d9d9d9;
+            border-radius: 15px;
+            padding: 30px 35px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box h3 {
+            font-size: 24px;
+            font-weight: 400;
+            margin: 0 0 20px 0;
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .search-input {
+            background-color: #b0b0b0;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .search-input::placeholder {
+            color: #555;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 15px;
+        }
+        .search-row select {
+            flex: 1;
+            background-color: #b0b0b0;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn-search-submit {
+            background-color: #76b900;
+            color: #ffffff;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s ease;
+        }
+        .btn-search-submit:hover {
+            background-color: #5d9400;
+        }
+
+        .faq-section {
+            margin: 40px 0;
+        }
+
+        .faq-title {
+            font-size: 24px;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .faq-item {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .faq-item h4 {
+            font-size: 18px;
+            margin: 0 0 8px 0;
+            color: #33691e;
+        }
+        .faq-item p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+        }
+
+        .tips-section {
+            margin: 40px 0;
+        }
+
+        .tips-title {
+            font-size: 24px;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .tip-item {
+            background: #f0f7e8;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .tip-item h4 {
+            font-size: 18px;
+            margin: 0 0 8px 0;
+            color: #33691e;
+        }
+        .tip-item p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+        }
+        .tip-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #76b900;
+            margin-bottom: 5px;
+        }
+
+        .companies-title {
+            font-size: 22px;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .companies-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .company-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+            text-align: center;
+        }
+
+        .company-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #76b900;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .company-name {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin: 3px 0;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <header>
+            <a href="index.html" class="navbar-brand">
+                <img src="logo.png.png" alt="Логотип" class="logo-img">
+                РОСТок
+            </a>
+            <a href="admin.html" class="btn-header-profile">Профиль</a>
+        </header>
+
+        <div class="main-content">
+            
+            <h1 class="page-title">Работа и вакансии в Пскове <span>5 429</span></h1>
+            <h2 class="subtitle">Популярные вакансии</h2>
+
+            <div class="popular-grid">
+                <ul>
+                    <li>Водитель</li>
+                    <li>Грузчик</li>
+                    <li>Кассир</li>
+                    <li>Комплектовщик</li>
+                </ul>
+                <ul>
+                    <li>Менеджер</li>
+                    <li>Оператор</li>
+                    <li>Охранник</li>
+                    <li>Повар</li>
+                </ul>
+                <ul>
+                    <li>Разнорабочий</li>
+                    <li>Сварщик Слесарь</li>
+                    <li>Упаковщик</li>
+                </ul>
+            </div>
+
+            <div class="search-box">
+                <h3>Какую работу вы ищете?</h3>
+                <div class="search-form">
+                    <input type="text" class="search-input" placeholder="Должность">
+                    <div class="search-row">
+                        <select>
+                            <option>График</option>
+                            <option>Полный день</option>
+                            <option>Гибкий график</option>
+                            <option>Удаленная работа</option>
+                        </select>
+                        <select>
+                            <option>Зарплата</option>
+                            <option>от 30 000 ₽</option>
+                            <option>от 50 000 ₽</option>
+                            <option>от 100 000 ₽</option>
+                        </select>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px;">
+    <a href="vacancies.html" class="btn-search-submit">Поиск объявлений</a>
+</div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h3 class="faq-title">Часто задаваемые вопросы</h3>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4>Как создать резюме?</h4>
+                        <p>Заполните все поля в профиле, добавьте опыт работы и навыки. Чем подробнее, тем лучше.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Сколько времени занимает поиск?</h4>
+                        <p>В среднем 2-3 дня. Активные кандидаты находят работу за 24 часа.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Нужно ли платить за размещение?</h4>
+                        <p>Нет, все услуги на платформе абсолютно бесплатны для соискателей.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h3 class="tips-title">Как найти работу быстрее</h3>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-number">01</div>
+                        <h4>Обновите профиль</h4>
+                        <p>Укажите актуальные навыки и контактные данные. Это повышает шансы на отклик.</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">02</div>
+                        <h4>Откликайтесь первыми</h4>
+                        <p>Свежие вакансии быстрее находят отклик. Проверяйте новые предложения каждый день.</p>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">03</div>
+                        <h4>Будьте на связи</h4>
+                        <p>Отвечайте на сообщения работодателей в течение часа. Это покажет вашу заинтересованность.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="companies-title">Работа в компаниях</h3>
+            <div class="companies-grid">
+                <div class="company-item">
+                    <div class="company-icon">К</div>
+                    <div class="company-name">Красное и Белое</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">Л</div>
+                    <div class="company-name">Логика молока</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">F</div>
+                    <div class="company-name">FixPrice</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">5</div>
+                    <div class="company-name">Пятерочка</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">П</div>
+                    <div class="company-name">Правительство Москвы</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">М</div>
+                    <div class="company-name">Магнит</div>
+                </div>
+                <div class="company-item">
+                    <div class="company-icon">Я</div>
+                    <div class="company-name">Яндекс Еда</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                2025 © Все права защищены
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия пользовательского соглашения</a>
+            </div>
+
+            <div class="app-badges">
+                <a href="#" class="app-badge">App Store</a>
+                <a href="#" class="app-badge">RuStore</a>
+                <a href="#" class="app-badge">Galaxy Store</a>
+                <a href="#" class="app-badge">AppGallery</a>
+                <a href="#" class="app-badge">GetApps</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансии в Пскове - РОСТок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #f3f3f3;
+            padding: 30px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .btn-header-main {
+            display: inline-block;
+            background-color: #76b900;
+            color: #2e4d00;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-main:hover {
+            background-color: #5d9400;
+        }
+
+        .main-content {
+            padding: 40px 100px;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 500;
+            color: #000;
+            margin: 0 0 30px 0;
+        }
+        .page-title span {
+            color: #999;
+        }
+
+        .filter-section {
+            background-color: #d9d9d9;
+            border-radius: 15px;
+            padding: 30px 35px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-sizing: border-box;
+        }
+
+        .filter-section h3 {
+            font-size: 24px;
+            font-weight: 400;
+            margin: 0 0 20px 0;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .filter-input {
+            background-color: #b0b0b0;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .filter-input::placeholder {
+            color: #555;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+        }
+        .filter-row select {
+            flex: 1;
+            background-color: #b0b0b0;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn-search {
+            display: inline-block;
+            background-color: #76b900;
+            color: #ffffff;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease;
+        }
+        .btn-search:hover {
+            background-color: #5d9400;
+        }
+
+        .vacancies-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .vacancy-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .vacancy-card h3 {
+            font-size: 20px;
+            margin: 0 0 8px 0;
+            color: #000;
+        }
+
+        .vacancy-card .salary {
+            font-size: 18px;
+            font-weight: bold;
+            color: #76b900;
+            margin-bottom: 5px;
+        }
+
+        .vacancy-card .schedule {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .btn-apply {
+            display: inline-block;
+            background-color: #76b900;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-apply:hover {
+            background-color: #5d9400;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin: 3px 0;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 8px;
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <header>
+            <a href="index.html" class="navbar-brand">
+                <img src="logo.png.png" alt="Логотип" class="logo-img">
+                РОСТок
+            </a>
+            <a href="index.html" class="btn-header-main">Главная</a>
+        </header>
+
+        <div class="main-content">
+            
+            <h1 class="page-title">Вакансии в Пскове <span>5 429</span></h1>
+
+            <div class="vacancies-grid">
+                <!-- Вакансия 1 -->
+                <div class="vacancy-card">
+                    <h3>Водитель</h3>
+                    <div class="salary">от 45 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 2 -->
+                <div class="vacancy-card">
+                    <h3>Менеджер по продажам</h3>
+                    <div class="salary">от 60 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 3 -->
+                <div class="vacancy-card">
+                    <h3>Сварщик</h3>
+                    <div class="salary">от 55 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 4 -->
+                <div class="vacancy-card">
+                    <h3>Упаковщик</h3>
+                    <div class="salary">от 35 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 5 -->
+                <div class="vacancy-card">
+                    <h3>Бухгалтер</h3>
+                    <div class="salary">от 50 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 6 -->
+                <div class="vacancy-card">
+                    <h3>Разнорабочий</h3>
+                    <div class="salary">от 30 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 7 -->
+                <div class="vacancy-card">
+                    <h3>Электрик</h3>
+                    <div class="salary">от 50 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 8 -->
+                <div class="vacancy-card">
+                    <h3>Сантехник</h3>
+                    <div class="salary">от 45 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 9 -->
+                <div class="vacancy-card">
+                    <h3>Секретарь</h3>
+                    <div class="salary">от 35 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 10 -->
+                <div class="vacancy-card">
+                    <h3>Курьер</h3>
+                    <div class="salary">от 40 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 11 -->
+                <div class="vacancy-card">
+                    <h3>Грузчик</h3>
+                    <div class="salary">от 35 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 12 -->
+                <div class="vacancy-card">
+                    <h3>Оператор колл-центра</h3>
+                    <div class="salary">от 40 000 ₽</div>
+                    <div class="schedule">График: Удаленная работа</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 13 -->
+                <div class="vacancy-card">
+                    <h3>Кладовщик</h3>
+                    <div class="salary">от 38 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 14 -->
+                <div class="vacancy-card">
+                    <h3>Уборщик</h3>
+                    <div class="salary">от 25 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 15 -->
+                <div class="vacancy-card">
+                    <h3>Официант</h3>
+                    <div class="salary">от 30 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 16 -->
+                <div class="vacancy-card">
+                    <h3>Повар</h3>
+                    <div class="salary">от 40 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 17 -->
+                <div class="vacancy-card">
+                    <h3>Технолог</h3>
+                    <div class="salary">от 55 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 18 -->
+                <div class="vacancy-card">
+                    <h3>Механик</h3>
+                    <div class="salary">от 50 000 ₽</div>
+                    <div class="schedule">График: Полный день</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 19 -->
+                <div class="vacancy-card">
+                    <h3>Кассир</h3>
+                    <div class="salary">от 30 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+
+                <!-- Вакансия 20 -->
+                <div class="vacancy-card">
+                    <h3>Охранник</h3>
+                    <div class="salary">от 28 000 ₽</div>
+                    <div class="schedule">График: Гибкий график</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                2025 © Все права защищены
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия пользовательского соглашения</a>
+            </div>
+
+            <div class="app-badges">
+                <a href="#" class="app-badge">App Store</a>
+                <a href="#" class="app-badge">RuStore</a>
+                <a href="#" class="app-badge">Galaxy Store</a>
+                <a href="#" class="app-badge">AppGallery</a>
+                <a href="#" class="app-badge">GetApps</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
